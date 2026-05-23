@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://b7tbuena52jx1"]
+
+[ext_resource type="Script" uid="uid://hnaannyved2f" path="res://Scripts/player.gd" id="1_mdlqy"]
+[ext_resource type="Texture2D" uid="uid://f0utvxt0fri5" path="res://icon.svg" id="2_rtvb0"]
+[ext_resource type="Script" uid="uid://cmsh6k4jg3jd6" path="res://Scripts/bolinha.gd" id="3_30d3j"]
+[ext_resource type="Script" uid="uid://5xg3fsffvenm" path="res://Scripts/player_2.gd" id="3_cb0yy"]
+[ext_resource type="Texture2D" uid="uid://chq4rmhs7g1wn" path="res://Sprites/bolinha.png" id="3_rtvb0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_30d3j"]
+size = Vector2(44, 139)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mdlqy"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rtvb0"]
+size = Vector2(44, 139.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rtvb0"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_30d3j"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mdlqy"]
+normal = Vector2(0, 1)
+
+[node name="World" type="Node2D" unique_id=2062457444]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1355553647]
+script = ExtResource("1_mdlqy")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=594913673]
+position = Vector2(51.999996, 131.5)
+scale = Vector2(0.34375003, 1.0859375)
+texture = ExtResource("2_rtvb0")
+
+[node name="Collision" type="CollisionShape2D" parent="Player" unique_id=1475484575]
+position = Vector2(52, 131.5)
+shape = SubResource("RectangleShape2D_30d3j")
+
+[node name="Player2" type="CharacterBody2D" parent="." unique_id=1927449717]
+position = Vector2(592, 112)
+script = ExtResource("3_cb0yy")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player2" unique_id=602542456]
+position = Vector2(-3.8146973e-06, 0.4999981)
+scale = Vector2(0.34375003, 1.0859375)
+texture = SubResource("CompressedTexture2D_mdlqy")
+
+[node name="Collision" type="CollisionShape2D" parent="Player2" unique_id=1165863376]
+position = Vector2(0, 0.25)
+shape = SubResource("RectangleShape2D_rtvb0")
+
+[node name="bolinha" type="CharacterBody2D" parent="." unique_id=339389681]
+position = Vector2(253, 129)
+script = ExtResource("3_30d3j")
+
+[node name="Sprite2D" type="Sprite2D" parent="bolinha" unique_id=406354883]
+scale = Vector2(0.030926926, 0.030926926)
+texture = ExtResource("3_rtvb0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bolinha" unique_id=1001878511]
+shape = SubResource("CircleShape2D_rtvb0")
+
+[node name="Chão" type="StaticBody2D" parent="." unique_id=1930380798]
+position = Vector2(0, 321)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chão" unique_id=1928664405]
+shape = SubResource("WorldBoundaryShape2D_30d3j")
+
+[node name="Teto" type="StaticBody2D" parent="." unique_id=625590102]
+position = Vector2(0, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teto" unique_id=1345439416]
+shape = SubResource("WorldBoundaryShape2D_mdlqy")
