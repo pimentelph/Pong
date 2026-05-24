@@ -27,9 +27,9 @@ func _physics_process(delta: float) -> void:
 	if colisao:
 		var normal := colisao.get_normal() 
 		#é basicamente pra que direção a superfície da colisão está apontando
-		velocity = velocity.bounce(normal) * 1.05
+		velocity = velocity.bounce(normal) * 1.03
 		#pega minha velocidade atual e rebate ela usando a direção da superfície atingida
-		#e aumenta
+		#e aumenta a velocidade
 
 
 
